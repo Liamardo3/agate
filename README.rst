@@ -31,3 +31,31 @@ Important links:
 * Documentation:    https://agate.rtfd.org
 * Repository:       https://github.com/wireservice/agate
 * Issues:           https://github.com/wireservice/agate/issues
+
+
+
+
+Building and testing
+--------------------
+
+Requires Python 3.10 or newer.
+
+1. Clone the repository::
+
+    git clone https://github.com/Liamardo3/agate.git
+    cd agate
+
+2. Create and activate a virtual environment::
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+
+   On Windows, use ``.venv\Scripts\activate`` instead.
+
+3. Install agate with its test dependencies::
+
+    pip install -e ".[test]"
+
+4. Run the tests from the repository root::
+
+    pytest
