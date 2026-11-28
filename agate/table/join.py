@@ -149,13 +149,13 @@ def join(self, right_table, left_key=None, right_key=None, inner=False, full_out
     if columns is not None and not full_outer:
         right_table = right_table.select([n for n in right_table._column_names if n in columns])
 
-    right_hash = {}
+    right_rows_by_key = {}
 
     for i, value in enumerate(right_data):
-        if value not in right_hash:
-            right_hash[value] = []
+        if value not in right_rows_by_key:
+            right_rows_by_key[value] = []
 
-        right_hash[value].append(right_table._rows[i])
+        right_rows_by_key[value].append(right_table._rows[i])
 
     # Collect new rows
     rows = []
@@ -169,7 +169,7 @@ def join(self, right_table, left_key=None, right_key=None, inner=False, full_out
 
     # Iterate over left column
     for left_index, left_value in enumerate(left_data):
-        matching_rows = right_hash.get(left_value, None)
+        matching_rows = right_rows_by_key.get(left_value, None)
 
         if require_match and matching_rows is None:
             raise ValueError('Left key "%s" does not have a matching right key.' % (left_value,))
@@ -206,10 +206,10 @@ def join(self, right_table, left_key=None, right_key=None, inner=False, full_out
 
     # Full outer join
     if full_outer:
-        left_set = set(left_data)
+        left_key_values = set(left_data)
 
         for right_index, right_value in enumerate(right_data):
-            if right_value in left_set:
+            if right_value in left_key_values:
                 continue
 
             new_row = ([None] * len(self._columns)) + list(right_table.rows[right_index])
